@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Megawatt Renewables Inc.</title>
+  <meta name="description" content="Megawatt Renewables Inc. (MRI) develops community-owned renewable energy projects in Nova Scotia, providing income to Nova Scotians with a focus on marginalized communities." />
+  <link rel="icon" type="image/png" href="/Visual/mccenergy_icon.png" />
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- MRI-specific styling (page is subordinate to mccenergy.ca for now;
+       will move to its own domain later). -->
+  <style>
+    :root { --mri-green: #1f7a3d; --mri-dark: #13371f; --mri-gold: #e3a725; }
+
+    /* Header tuned for MRI (green wordmark + link back to MCC) */
+    .mri-header .nav__logo span { font-weight: 700; font-size: 1.15rem; color: var(--mri-dark); white-space: nowrap; }
+    .mri-header .nav__logo span .wm { color: var(--mri-green); }
+    .mri-header .nav__links a:hover, .mri-header .nav__links a.active { color: var(--mri-green); }
+    .mri-header .btn { background: var(--mri-green); }
+    .mri-header .btn:hover { background: var(--mri-dark); }
+
+    /* Hero: original solar-farm-and-black-spruce illustration */
+    .mri-hero {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .mri-hero::before {
+      content: "";
+      position: absolute; inset: 0; z-index: 0;
+      background: url("/MRI/solar-spruce-hero.svg") center/cover no-repeat;
+    }
+    .mri-hero > .container { position: relative; z-index: 1; padding-top: 50px; padding-bottom: 50px; }
+    .mri-hero__box {
+      max-width: 640px;
+      background: rgba(255,255,255,.88);
+      border-left: 5px solid var(--mri-green);
+      border-radius: 6px;
+      padding: 26px 30px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.18);
+    }
+    .mri-hero h1 { font-size: 2.3rem; color: var(--mri-dark); margin-bottom: .3em; }
+    .mri-hero h1 .wm { color: var(--mri-green); }
+    .mri-hero p { font-size: 1.12rem; color: var(--ink); margin: 0; }
+    @media (max-width: 768px) { .mri-hero h1 { font-size: 1.7rem; } }
+
+    /* Mission / Vision / Values cards */
+    .mvv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    @media (max-width: 860px) { .mvv { grid-template-columns: 1fr; } }
+    .mvv__card {
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--mri-green);
+      border-radius: 8px;
+      padding: 28px 26px;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    }
+    .mvv__card h3 { color: var(--mri-green); font-size: 1.35rem; margin-bottom: .5em; }
+    .mvv__card p { color: var(--ink); margin: 0; }
+    .mvv__card ul { margin: 0; padding-left: 1.1rem; }
+    .mvv__card li { margin-bottom: .55em; }
+    .mvv__card a { color: var(--mri-green); font-weight: 600; }
+
+    /* Founder cards */
+    .founders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    @media (max-width: 860px) { .founders { grid-template-columns: 1fr; } }
+    .founder {
+      background: #fff; border: 1px solid var(--line); border-radius: 8px;
+      padding: 26px 24px; text-align: left;
+    }
+    .founder h3 { font-size: 1.2rem; margin-bottom: .1em; color: var(--mri-dark); }
+    .founder h3 .creds { font-size: .8rem; font-weight: 400; font-style: italic; color: var(--muted); }
+    .founder .role {
+      display: block; font-size: .8rem; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; color: var(--mri-green); margin-bottom: .9em;
+    }
+    .founder p { font-size: .95rem; color: var(--ink); margin: 0; }
+
+    /* Income callout */
+    .income-band { background: var(--mri-dark); color: #fff; }
+    .income-band .heading { color: #fff; }
+    .income-band .heading::after { background: var(--mri-gold); }
+    .income-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; }
+    @media (max-width: 860px) { .income-grid { grid-template-columns: 1fr; gap: 28px; } }
+    .income-grid p { color: #e4efe7; }
+    .income-figure {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      padding: 30px 26px;
+      text-align: center;
+    }
+    .income-figure .big { font-size: 3rem; font-weight: 700; color: var(--mri-gold); line-height: 1; }
+    .income-figure .sub { font-size: .95rem; color: #cfe0d4; margin-top: .4em; }
+    .income-figure .row {
+      display: flex; justify-content: space-between; gap: 14px;
+      border-top: 1px solid rgba(255,255,255,.18); padding: 12px 0 0; margin-top: 18px;
+      font-size: .92rem; text-align: left;
+    }
+    .income-figure .row span:last-child { font-weight: 600; color: #fff; }
+    .fine { font-size: .82rem; color: #a9c2b1; margin-top: 1.2em; }
+
+    /* Partners */
+    .partner-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .partner-list li { padding-left: 26px; position: relative; }
+    .partner-list li::before { content: "\2600"; position: absolute; left: 0; top: 2px; color: var(--mri-gold); font-weight: 700; }
+    .partner-list .pname { display: block; font-weight: 600; color: var(--mri-dark); }
+    .partner-list a { display: block; color: var(--mri-green); font-weight: 500; font-size: .9rem; }
+
+    /* "Coming soon" note card */
+    .soon {
+      border: 1px dashed var(--line); border-radius: 8px; background: var(--bg-light);
+      padding: 22px 26px; color: var(--muted); font-size: .95rem;
+    }
+    .mri-footer { background: var(--mri-dark); color: #d7e6dd; }
+    .mri-footer a { color: #fff; text-decoration: underline; }
+    .mri-footer .footer-bottom { border-top-color: rgba(255,255,255,.15); color: #a9c2b1; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== Header ===================== -->
+  <header class="site-header mri-header">
+    <nav class="nav">
+      <a class="nav__logo" href="/MRI/" aria-label="Megawatt Renewables Inc.">
+        <span><span class="wm">Megawatt</span> Renewables Inc.</span>
+      </a>
+      <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+      <ul class="nav__links" id="menu">
+        <li><a class="active" href="#top">Home</a></li>
+        <li><a href="#mvv">Mission &amp; Values</a></li>
+        <li><a href="#project">The Project</a></li>
+        <li><a href="#founders">Founders</a></li>
+        <li><a href="#income">Community Income</a></li>
+      </ul>
+      <a class="btn nav__cta" href="https://mccenergy.ca/" target="_blank" rel="noopener">MCC Energy</a>
+    </nav>
+  </header>
+
+  <!-- ===================== Hero ===================== -->
+  <section class="mri-hero" id="top">
+    <div class="container">
+      <div class="mri-hero__box">
+        <h1><span class="wm">Megawatt</span> Renewables Inc.</h1>
+        <p>Community-owned renewable energy in Nova Scotia &mdash; built to put income back into the hands of Nova Scotians, with a focus on marginalized communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Mission / Vision / Values ===================== -->
+  <section class="section" id="mvv">
+    <div class="container">
+      <h2 class="heading">Mission, Vision &amp; Values</h2>
+      <div class="mvv">
+        <div class="mvv__card">
+          <h3>Mission</h3>
+          <p>To provide income to Nova Scotians through renewable energy projects, with a focus on helping marginalized communities.</p>
+        </div>
+        <div class="mvv__card">
+          <h3>Vision</h3>
+          <p>To build a business with successive projects, all fulfilling our core values. The initial project will work with
+            Upper Hammonds Plains Community Group as majority partners in the first project.</p>
+        </div>
+        <div class="mvv__card">
+          <h3>Values</h3>
+          <ul>
+            <li>Working with marginalized communities.</li>
+            <li>Working on renewable energy projects.</li>
+            <li>Providing Nova Scotians an opportunity to profitably invest in the province through the
+              <a href="https://nssc.novascotia.ca/corporate-finance/community-economic-development-investment-funds" target="_blank" rel="noopener">CEDIF program</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== The first project ===================== -->
+  <section class="section" id="project" style="background:var(--bg-light);">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2 class="heading" style="text-align:left;">Our First Project</h2>
+          <p>Megawatt Renewables Inc. (MRI) and the Upper Hammonds Plains Community (UHPC) propose to build a community
+            solar garden on the Melvin lands in Upper Hammonds Plains, under the Nova Scotia Community Solar Program.
+            Upper Hammonds Plains is a historic, mostly African Nova Scotian community.</p>
+          <p>The community holds the majority stake and selects the subscribers receiving the beneficial $0.02&nbsp;kWh rate
+            reduction, while MRI provides the development, financing, construction oversight, operations and investor
+            management &mdash; so the community owns the majority without having to run a power plant.
+            Power is sold to Nova Scotia Power under a 25-year fixed-rate power purchase agreement (PPA).</p>
+        </div>
+        <div>
+          <h3 style="color:var(--mri-green);">Majority community partners in the first project</h3>
+          <ul class="partner-list">
+            <li>
+              <span class="pname">Upper Hammonds Plains Community Development Association</span>
+              <a href="https://uhpcda.ca" target="_blank" rel="noopener">uhpcda.ca</a>
+            </li>
+            <li>
+              <span class="pname">Upper Hammonds Plains Community Land Trust</span>
+              <a href="https://uhpclt.com" target="_blank" rel="noopener">uhpclt.com</a>
+            </li>
+            <li>
+              <span class="pname">Emmanuel Baptist Church</span>
+              <a href="https://ebcmeet.com" target="_blank" rel="noopener">ebcmeet.com</a>
+            </li>
+            <li>
+              <span class="pname">Melvin Land Tract Protection Society</span>
+              <a href="https://engagehalifax.ca/anscap/uhp" target="_blank" rel="noopener">engagehalifax.ca/anscap/uhp</a>
+            </li>
+          </ul>
+          <p style="margin-top:1.4em;font-size:.95rem;color:var(--muted);">
+            Nova Scotians can invest in the project through the province's Community Economic Development Investment
+            Fund (CEDIF) program, which offers a provincial equity tax credit to eligible investors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Founders ===================== -->
+  <section class="section" id="founders">
+    <div class="container">
+      <h2 class="heading">Our Founders</h2>
+      <div class="founders">
+        <div class="founder">
+          <h3>Terry Norman<span class="creds">, MBA</span></h3>
+          <span class="role">Chief Executive Officer</span>
+          <p>Terry brings deep experience in community-owned renewable energy, having served as a director of several
+            Nova Scotia wind CEDIFs. He leads MRI's strategy, partnerships, investor offerings and project development.</p>
+        </div>
+        <div class="founder">
+          <h3>Bruce McCulloch<span class="creds">, P.Eng., MBA, CMVP, CIEP, LEED Green Associate</span></h3>
+          <span class="role">Chief Operating Officer</span>
+          <p>Bruce is a professional engineer and energy consultant (MCC Energy Strategies Inc.) who has studied the
+            CEDIF model and holds shares in Nova Scotia wind CEDIFs. He leads MRI's engineering, operations and financial
+            modelling.</p>
+        </div>
+        <div class="founder">
+          <h3>Krista Martell<span class="creds">, CPA</span></h3>
+          <span class="role">Chief Financial Officer</span>
+          <p>Krista, a Chartered Professional Accountant (CPA), leads MRI's financial planning and financial oversight.</p>
+        </div>
+      </div>
+
+      <p style="max-width:860px;margin:2.2em auto 0;text-align:center;">
+        Terry Norman and Bruce McCulloch are both directors of the Chebucto Pockwock Lake Windfield (CPL),
+        which has operated next to the proposed solar site since 2014.</p>
+      <p style="max-width:860px;margin:1em auto 0;text-align:center;">
+        Krista Martell has an independent accounting practice, providing fractional CFO leadership to a number of
+        small businesses. She is also a board member and treasurer at Scotian Wind Inc., Nova Scotia's largest wind CEDIF.</p>
+      <p style="max-width:900px;margin:1em auto 0;text-align:center;color:var(--muted);font-size:.97rem;">
+        Annually funds from CPL have been used to subsidize community sports &amp; recreation programs, tutoring for youth,
+        equipment for community building, junior leaders to supervise summer day camp for children ages 5&ndash;12, seniors
+        program, Ladies Auxiliary activities and contribution toward tutor&rsquo;s salaries for Cultural Academic Enrichment
+        Program in cooperation with the Black Educators Association.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Projected community income ===================== -->
+  <section class="section income-band" id="income">
+    <div class="container">
+      <h2 class="heading">Projected Income to the UHPC Community</h2>
+      <div class="income-grid">
+        <div>
+          <p>Over the 25-year term of the power purchase agreement, the Upper Hammonds Plains Community is projected to
+            receive its 51% share of project distributions. The figures below are shown at a PPA rate of
+            <strong>$0.10/kWh</strong>.</p>
+          <p>In the early years, distributions are modest while MRI's preferred units (the capital it puts up to build the
+            project) are repaid. Once those are repaid &mdash; projected around Year 18 at this rate &mdash; the community's
+            annual share steps up sharply for the remainder of the term.</p>
+          <p class="fine">Figures are drawn from the MRI financial model (draft 23, &ldquo;Project 1 &ndash; UHPC&rdquo; tab),
+            at a $0.10/kWh PPA rate. They are projections based on current assumptions and are not a guarantee. The final PPA
+            rate is set by the Minister, and the tax treatment in the model is still being reviewed.</p>
+        </div>
+        <div class="income-figure">
+          <div class="big">~$2.47M</div>
+          <div class="sub">projected total to UHPC over 25 years (51% of distributions) at $0.10/kWh</div>
+          <div class="row"><span>Year&nbsp;1 distribution to UHPC</span><span>~$30,963</span></div>
+          <div class="row"><span>MRI capital repaid by</span><span>~Year 18</span></div>
+          <div class="row"><span>25-year total to UHPC (51%)</span><span>~$2.47M</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Board (coming soon) ===================== -->
+  <section class="section" id="board">
+    <div class="container">
+      <h2 class="heading">Board of Directors</h2>
+      <div class="soon" style="max-width:760px;margin:0 auto;text-align:center;">
+        Our Board of Directors will be listed here soon.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer mri-footer">
+    <div class="container footer-grid">
+      <div>
+        <p style="font-weight:700;font-size:1.15rem;color:#fff;margin-bottom:.4em;">Megawatt Renewables Inc.</p>
+        <p>Community-owned renewable energy projects in Nova Scotia, with a focus on marginalized communities and
+          opportunities for Nova Scotians to invest in the province through the CEDIF program.</p>
+      </div>
+      <div>
+        <h5 style="color:#fff;">A Nova Scotia Company</h5>
+        <p>Megawatt Renewables Inc. is currently hosted by
+          <a href="https://mccenergy.ca/" target="_blank" rel="noopener">MCC Energy Strategies Inc.</a>
+          A dedicated website and domain are coming soon.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">Copyright 2026 Megawatt Renewables Inc.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
